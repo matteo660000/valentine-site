@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pour toi ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 40px 30px;
+      border-radius: 20px;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      animation: fadeIn 0.8s ease;
+    }
+
+    h1 {
+      font-size: 1.8em;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.1em;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    button {
+      background: #ff4d6d;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-size: 1em;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      margin: 5px;
+    }
+
+    button:hover {
+      background: #ff1f4b;
+      transform: scale(1.05);
+    }
+
+    .yes {
+      background: #4CAF50;
+    }
+
+    .yes:hover {
+      background: #3e9e44;
+    }
+
+    .no {
+      background: #999;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <h1 id="title"></h1>
+    <p id="text"></p>
+    <div id="buttons"></div>
+  </div>
+
+  <script>
+    const pages = [
+      {
+        title: "Hey toi ❤️",
+        text: "J’ai quelque chose d’important à te dire…",
+        buttons: [
+          { text: "Suivant", action: "next" }
+        ]
+      },
+      {
+        title: "Depuis que je te connais 💕",
+        text: "Ma vie est plus belle, plus douce, plus lumineuse.",
+        buttons: [
+          { text: "Continuer", action: "next" }
+        ]
+      },
+      {
+        title: "Ton sourire 😍",
+        text: "C’est ma plus belle source de bonheur.",
+        buttons: [
+          { text: "Encore…", action: "next" }
+        ]
+      },
+      {
+        title: "Avec toi 💖",
+        text: "Chaque moment devient un souvenir précieux.",
+        buttons: [
+          { text: "Je veux savoir la suite", action: "next" }
+        ]
+      },
+      {
+        title: "Alors… 🌹",
+        text: "J’ai une question très importante à te poser…",
+        buttons: [
+          { text: "Dis-moi", action: "next" }
+        ]
+      },
+      {
+        title: "Ma Valentine 💘",
+        text: "Veux-tu être ma Valentine ?",
+        buttons: [
+          { text: "OUI 😍", action: "yes", class: "yes" },
+          { text: "Bien sûr 💕", action: "yes", class: "yes" },
+          { text: "Évidemment 🥰", action: "yes", class: "yes" },
+          { text: "Peut-être… 🙈", action: "no", class: "no" },
+          { text: "Non 😜", action: "no", class: "no" }
+        ]
+      },
+      {
+        title: "Je t’aime ❤️",
+        text: "Merci de me rendre si heureux(se). Je t’aime plus que tout 💞",
+        buttons: [
+          { text: "Recommencer", action: "restart" }
+        ]
+      }
+    ];
+
+    let current = 0;
+
+    const title = document.getElementById("title");
+    const text = document.getElementById("text");
+    const buttonsDiv = document.getElementById("buttons");
+
+    function renderPage() {
+      const page = pages[current];
+
+      title.textContent = page.title;
+      text.textContent = page.text;
+
+      buttonsDiv.innerHTML = "";
+
+      page.buttons.forEach(btn => {
+        const button = document.createElement("button");
+        button.textContent = btn.text;
+
+        if (btn.class) {
+          button.classList.add(btn.class);
+        }
+
+        button.addEventListener("click", () => handleAction(btn.action));
+        buttonsDiv.appendChild(button);
+      });
+    }
+
+    function handleAction(action) {
+      if (action === "next") {
+        current++;
+        renderPage();
+      }
+
+      if (action === "yes") {
+        current = pages.length - 1;
+        renderPage();
+      }
+
+      if (action === "no") {
+        alert("Impossible 😜 Tu es déjà ma Valentine 💖");
+      }
+
+      if (action === "restart") {
+        current = 0;
+        renderPage();
+      }
+    }
+
+    renderPage();
+  </script>
+
+  <!-- Animations Coeurs & Roses -->
+  <div id="floating"></div>
+
+  <style>
+    .float-item {
+      position: fixed;
+      bottom: -50px;
+      font-size: 24px;
+      animation: floatUp linear infinite;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+
+  <script>
+    const floatingDiv = document.getElementById("floating");
+    const emojis = ["❤️", "💖", "💘", "🌹", "🌸", "💕"]; 
+
+    function createFloat() {
+      const span = document.createElement("span");
+      span.classList.add("float-item");
+      span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+      span.style.left = Math.random() * 100 + "vw";
+      span.style.animationDuration = 4 + Math.random() * 4 + "s";
+      span.style.fontSize = 20 + Math.random() * 25 + "px";
+
+      floatingDiv.appendChild(span);
+
+      setTimeout(() => {
+        span.remove();
+      }, 8000);
+    }
+
+    setInterval(createFloat, 400);
+  </script>
+
+
+  <!-- Musique romantique -->
+  <audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_1b9b9c6b42.mp3?filename=romantic-piano-112191.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const music = document.getElementById("music");
+    let musicStarted = false;
+
+    function startMusic() {
+      if (!musicStarted) {
+        music.volume = 0.5;
+        music.play().catch(() => {});
+        musicStarted = true;
+      }
+    }
+
+    document.addEventListener("click", startMusic);
+    document.addEventListener("touchstart", startMusic);
+  </script>
+
+</body>
+</html>
